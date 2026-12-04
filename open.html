@@ -24,10 +24,11 @@
     <h1>Opening Caliber Gaming…</h1>
     <p class="sub">If the app doesn't open on its own, tap the button.</p>
     <a id="open" class="btn primary" href="#">Open in the app</a>
-    <div class="card">
+    <div id="android-card" class="card">
       <b>Don't have the app yet?</b>
-      <p class="sub" style="margin:6px 0 0">Android only for now. Install it, then tap your link again.</p>
+      <p class="sub" style="margin:6px 0 0">On Android, install the APK then tap your link again. On iPhone, open the web app.</p>
       <a class="btn ghost" href="https://github.com/calibergaming/releases/releases/latest/download/caliber-latest.apk">Download for Android</a>
+      <a id="web-fallback" class="btn ghost" href="/app/">Open web app</a>
     </div>
   </div>
   <div id="bad">
@@ -47,7 +48,24 @@
     document.getElementById('bad').style.display = 'block';
     return;
   }
-  var android = /Android/i.test(navigator.userAgent);
+  var ua = navigator.userAgent || '';
+  var maxTouchPoints = navigator.maxTouchPoints || 0;
+  var android = /Android/i.test(ua);
+  var ios = !android && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && maxTouchPoints > 1));
+  var webPath = '/app/' + to;
+  var webBtn = document.getElementById('web-fallback');
+  if (webBtn) webBtn.href = webPath;
+
+  if (ios) {
+    document.getElementById('open').href = webPath;
+    document.getElementById('open').textContent = 'Open in Caliber Gaming';
+    document.querySelector('#ok .sub').textContent = 'Opening the web app. Tap below if it does not redirect automatically.';
+    var card = document.getElementById('android-card');
+    if (card) card.style.display = 'none';
+    setTimeout(function () { location.href = webPath; }, 150);
+    return;
+  }
+
   // Android: an intent link opens the installed app straight to the screen
   // (WhatsApp's in-app browser and Chrome both honour it). Elsewhere: the
   // app's own scheme, which Expo Router maps to the same route.

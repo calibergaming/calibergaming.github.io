@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Caliber Gaming</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function () {
+  var path = location.pathname || '';
+  if (path === '/app' || path.indexOf('/app/') === 0) {
+    try {
+      sessionStorage.setItem('caliber_spa_redirect', path + location.search + location.hash);
+    } catch (e) {}
+    location.replace('/app/');
+  }
+})();
+</script>
+</head>
+<body>
+<main>
+  <div class="brand">Caliber Gaming</div>
+  <h1>Page not found</h1>
+  <p class="sub">That link may be incomplete or no longer available.</p>
+  <p><a href="/app/">Open Caliber Gaming web app</a> · <a href="/">Back to home</a></p>
+</main>
+</body>
+</html>
