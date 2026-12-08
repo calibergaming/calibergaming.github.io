@@ -37,17 +37,28 @@
   </div>
 </main>
 <script>
-// Links look like open.html?to=centre/<id>. Only these five screens, and only
-// a plain id, are ever opened - nothing from the URL is written into the page.
+// Links look like open.html?to=centre/<id> or open.html?party=<4-digit code>.
+// Only whitelisted screens and a plain id (or 4-digit party code) are ever opened
+// - nothing from the URL is written into the page.
 (function () {
   var params = new URLSearchParams(location.search);
+  var partyCode = (params.get('party') || '').trim();
   var to = params.get('to') || '';
+  var isPartyParam = false;
+  if (!to && /^\d{4}$/.test(partyCode)) {
+    to = 'party/' + partyCode;
+    isPartyParam = true;
+  }
   var noApp = params.get('noapp') === '1';
-  if (!/^(centre|tournament|player|coach|squad)\/[A-Za-z0-9-]{1,64}$/.test(to)) {
+  var isAllowedTo =
+    /^(centre|tournament|player|coach|squad)\/[A-Za-z0-9-]{1,64}$/.test(to) ||
+    /^party\/\d{4}$/.test(to);
+  if (!isAllowedTo) {
     document.getElementById('ok').style.display = 'none';
     document.getElementById('bad').style.display = 'block';
     return;
   }
+  var isParty = /^party\/\d{4}$/.test(to);
   var ua = navigator.userAgent || '';
   var maxTouchPoints = navigator.maxTouchPoints || 0;
   var android = /Android/i.test(ua);
@@ -56,7 +67,7 @@
   var webBtn = document.getElementById('web-fallback');
   if (webBtn) webBtn.href = webPath;
 
-  if (ios) {
+  if (ios || (isParty && !android)) {
     document.getElementById('open').href = webPath;
     document.getElementById('open').textContent = 'Open in Caliber Gaming';
     document.querySelector('#ok .sub').textContent = 'Opening the web app. Tap below if it does not redirect automatically.';
@@ -71,14 +82,17 @@
   // app's own scheme, which Expo Router maps to the same route.
   // Without a fallback, Android sends a missing app to the Play Store, where
   // Caliber is not listed yet - so come back here with noapp=1 instead.
-  var back = location.origin + location.pathname + '?to=' + to + '&noapp=1';
+  var backQuery = isPartyParam ? '?party=' + partyCode + '&noapp=1' : '?to=' + to + '&noapp=1';
+  var back = location.origin + location.pathname + backQuery;
   var url = android
     ? 'intent://' + to + '#Intent;scheme=calibergaming;package=com.calibergaming.app;S.browser_fallback_url=' + encodeURIComponent(back) + ';end'
     : 'calibergaming://' + to;
   document.getElementById('open').href = url;
   if (noApp) {
     document.querySelector('#ok h1').textContent = 'Get Caliber Gaming to open this';
-    document.querySelector('#ok .sub').textContent = "Caliber Gaming isn't installed on this phone yet.";
+    document.querySelector('#ok .sub').textContent = isParty
+      ? "Caliber Gaming isn't installed yet. Join straight from the web app below."
+      : "Caliber Gaming isn't installed on this phone yet.";
     return;
   }
   setTimeout(function () { location.href = url; }, 150);
