@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free online tournaments &amp; organiser tools | Caliber Gaming</title>
+<meta name="description" content="Free-to-enter online cups and scrims. Players upload result screenshots, Caliber reads them for BGMI, Free Fire MAX and Call of Duty: Mobile, and organisers review and publish.">
+<link rel="canonical" href="https://calibergaming.app/tournaments/">
+<meta name="theme-color" content="#0B0D17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caliber Gaming">
+<meta property="og:title" content="Free online tournaments &amp; organiser tools | Caliber Gaming">
+<meta property="og:description" content="Free-to-enter online cups and scrims. Players upload result screenshots, Caliber reads them for BGMI, Free Fire MAX and Call of Duty: Mobile, and organisers review and publish.">
+<meta property="og:url" content="https://calibergaming.app/tournaments/">
+<meta property="og:image" content="https://calibergaming.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Caliber Gaming home"><img src="/logo.svg" alt="" width="40" height="29" style="width:40px;height:auto;display:block"><b>CALIBER <span>GAMING</span></b></a>
+    <nav class="desktop-nav" aria-label="Primary"><a class="nav-link" href="/players/">Players</a><a class="nav-link" href="/tournaments/" aria-current="page">Tournaments</a><a class="nav-link" href="/centres/">Centres</a><a class="nav-link" href="/download/">Download</a><a class="nav-link" href="/about/">About</a><a class="nav-link" href="/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="/app/">Open the app</a>
+      <button id="menu-open-btn" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="mobile-backdrop" class="mobile-backdrop"></div>
+<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <span class="brand" style="font-size:13px;"><b>CALIBER <span>GAMING</span></b></span>
+    <button id="menu-close-btn" class="menu-toggle" type="button" aria-label="Close menu">&#10005;</button>
+  </div>
+  <nav aria-label="Mobile" style="display:flex;flex-direction:column;gap:4px;">
+    <a class="nav-link" href="/">Home</a><a class="nav-link" href="/players/">Players</a><a class="nav-link" href="/tournaments/" aria-current="page">Tournaments</a><a class="nav-link" href="/centres/">Centres (Caliber Apex)</a><a class="nav-link" href="/download/">Download</a><a class="nav-link" href="/about/">About</a><a class="nav-link" href="/faq/">FAQ</a>
+  </nav>
+  <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:10px;">
+    <a class="btn btn-primary" href="/app/">Open the web app</a>
+    <a class="btn btn-secondary" href="https://github.com/calibergaming/releases/releases/latest/download/caliber-latest.apk">Android APK</a>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<section class="section page-hero">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow-pill" style="color:var(--violet);border-color:rgba(179,135,255,0.4);background:rgba(179,135,255,0.12);">Free to enter · For fun and bragging rights</span>
+      <h1 class="page-title">Online cups &amp; scrims, with screenshot reading</h1>
+      <p>Run clean community tournaments without typing out lobby scoreboards. Players upload their result screenshot, Caliber reads it, and the organiser reviews and publishes the standings.</p>
+    </div>
+    <div style="margin-bottom:40px;">
+      <span class="game-switcher-label">Cups and scrims for:</span>
+      <div class="pill-strip"><span class="pill">BGMI</span><span class="pill">Free Fire MAX</span><span class="pill">Call of Duty: Mobile</span><span class="pill">Valorant</span><span class="pill">CS2</span><span class="pill">Dota 2</span><span class="pill">and more</span></div>
+      <p class="note-small">Screenshot reading works for BGMI, Free Fire MAX and Call of Duty: Mobile. In other games, results are entered by hand.</p>
+    </div>
+    <div class="card" style="margin-bottom:44px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div><h2 style="font-size:22px;">How screenshot reading works</h2><p style="color:var(--muted);font-size:14px;margin-top:4px;">Press the button to walk through one match.</p></div>
+        <button id="btn-sim-scan" class="btn btn-primary btn-sm" type="button">Show me</button>
+      </div>
+      <div class="grid-3" aria-live="polite">
+        <div id="scan-box" class="scan-stage"><div class="scan-line" aria-hidden="true"></div><div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:8px;">1. PLAYER UPLOADS SCREENSHOT</div><div style="height:82px;border-radius:10px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);">End-of-match result screen</div></div>
+        <div class="scan-stage"><div class="mono" style="font-size:10.5px;color:var(--teal-bright);margin-bottom:8px;">2. CALIBER READS IT</div><div id="scan-read-out" class="mono" style="font-size:12px;color:var(--muted);line-height:1.7;">Waiting for a screenshot…</div></div>
+        <div class="scan-stage"><div class="mono" style="font-size:10.5px;color:var(--violet);margin-bottom:8px;">3. ORGANISER PUBLISHES</div><div id="scan-pub-out" style="font-size:13px;color:var(--muted);">The organiser checks every read before anything is published.</div></div>
+      </div>
+    </div>
+    <h2 class="sub-h2">Organiser flow in 4 steps</h2>
+    <ol class="steps-list" style="margin-bottom:32px;">
+      <li><strong>Create a cup and set slots and rules</strong>Choose the game, mode, team slots and schedule.</li>
+      <li><strong>Run check-in and share room details</strong>Confirm squads before start time and share the room ID and password inside the app.</li>
+      <li><strong>Review the results</strong>Players upload their result screenshot; in supported games Caliber fills in placement and kills for you to check.</li>
+      <li><strong>Finalise and publish</strong>Approve each match, finalise the standings, then publish results for every squad to see.</li>
+    </ol>
+    <div class="hero-ctas"><a class="btn btn-primary" href="/app/">Create a cup in the app</a><a class="btn btn-secondary" href="mailto:gamingcaliber1@gmail.com">Talk to Team Caliber Gaming</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px;"><img src="/logo.svg" alt="" width="40" height="29" style="width:40px;height:auto;display:block"><b>CALIBER <span>GAMING</span></b></a>
+        <p style="font-size:14px;color:var(--muted);max-width:280px;margin-top:12px;">Your second screen for squad nights. Built in Dehradun, India · Early demo · 18+.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Product</h2>
+        <ul>
+          <li><a href="/players/">Players</a></li>
+          <li><a href="/tournaments/">Tournaments</a></li>
+          <li><a href="/centres/">Centres (Caliber Apex)</a></li>
+          <li><a href="/download/">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="mailto:gamingcaliber1@gmail.com">gamingcaliber1@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Legal &amp; app</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/delete-account.html">Delete your account</a></li>
+          <li><a href="https://github.com/calibergaming/releases/releases/latest/download/caliber-latest.apk">Android APK</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>Built in Dehradun, India · Early demo · 18+ &nbsp;|&nbsp; &copy; 2026 Caliber Gaming</div>
+      <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false"><span>Reduce motion:</span> <strong id="motion-label">OFF</strong></button>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1" defer></script>
+</body>
+</html>

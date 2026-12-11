@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For players: squad night tools | Caliber Gaming</title>
+<meta name="description" content="Party rooms, beacon, reflex warm-up, game timers with voice cues, Strat Spin, Squad Bingo, Tilt Guard and Gamer Passport. Free, no sign-up to start.">
+<link rel="canonical" href="https://calibergaming.app/players/">
+<meta name="theme-color" content="#0B0D17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caliber Gaming">
+<meta property="og:title" content="For players: squad night tools | Caliber Gaming">
+<meta property="og:description" content="Party rooms, beacon, reflex warm-up, game timers with voice cues, Strat Spin, Squad Bingo, Tilt Guard and Gamer Passport. Free, no sign-up to start.">
+<meta property="og:url" content="https://calibergaming.app/players/">
+<meta property="og:image" content="https://calibergaming.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Caliber Gaming home"><img src="/logo.svg" alt="" width="40" height="29" style="width:40px;height:auto;display:block"><b>CALIBER <span>GAMING</span></b></a>
+    <nav class="desktop-nav" aria-label="Primary"><a class="nav-link" href="/players/" aria-current="page">Players</a><a class="nav-link" href="/tournaments/">Tournaments</a><a class="nav-link" href="/centres/">Centres</a><a class="nav-link" href="/download/">Download</a><a class="nav-link" href="/about/">About</a><a class="nav-link" href="/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="/app/">Open the app</a>
+      <button id="menu-open-btn" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="mobile-backdrop" class="mobile-backdrop"></div>
+<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <span class="brand" style="font-size:13px;"><b>CALIBER <span>GAMING</span></b></span>
+    <button id="menu-close-btn" class="menu-toggle" type="button" aria-label="Close menu">&#10005;</button>
+  </div>
+  <nav aria-label="Mobile" style="display:flex;flex-direction:column;gap:4px;">
+    <a class="nav-link" href="/">Home</a><a class="nav-link" href="/players/" aria-current="page">Players</a><a class="nav-link" href="/tournaments/">Tournaments</a><a class="nav-link" href="/centres/">Centres (Caliber Apex)</a><a class="nav-link" href="/download/">Download</a><a class="nav-link" href="/about/">About</a><a class="nav-link" href="/faq/">FAQ</a>
+  </nav>
+  <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:10px;">
+    <a class="btn btn-primary" href="/app/">Open the web app</a>
+    <a class="btn btn-secondary" href="https://github.com/calibergaming/releases/releases/latest/download/caliber-latest.apk">Android APK</a>
+  </div>
+</div>
+<main id="main-content" tabindex="-1">
+<section class="section page-hero">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow-pill">For players · before, during &amp; after</span>
+      <h1 class="page-title">Built for every part of your squad night</h1>
+      <p>Everything here works without signing up. Pick a phase or scroll through it all.</p>
+    </div>
+    <div class="phase-tabs" role="group" aria-label="Show tools for">
+      <button class="phase-tab active" type="button" data-phase="all" aria-pressed="true">All</button>
+      <button class="phase-tab" type="button" data-phase="before" aria-pressed="false">Before the match</button>
+      <button class="phase-tab" type="button" data-phase="during" aria-pressed="false">During the match</button>
+      <button class="phase-tab" type="button" data-phase="after" aria-pressed="false">After the match</button>
+    </div>
+
+    <div class="player-phase-block" data-phase-section="before" style="margin-bottom:44px;">
+      <h2 class="sub-h2" style="color:var(--teal-bright);">1. Before the match</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Party rooms &amp; Beacon (+1)</h3>
+          <p style="margin-bottom:14px;">Open a party room and drop the 4-digit code in WhatsApp or Discord so your squad joins in seconds. Short a player? Light a 90-minute beacon to see who is playing nearby. Location is optional and blurred to about 3 km before it leaves your phone.</p>
+          <div class="pill-strip"><span class="pill">4-digit join code</span><span class="pill">90-minute beacon</span><span class="pill">Sensitivity codes</span></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3 style="margin:0;">Try the reflex warm-up</h3><span id="reflex-best" class="mono" style="font-size:12px;color:var(--teal-bright);">Best: — ms</span></div>
+          <button id="reflex-pad" class="reflex-pad" type="button" aria-live="polite"><strong id="reflex-title" style="font-size:16px;">Tap to start</strong><span id="reflex-sub" style="font-size:12.5px;color:var(--muted);">Wait for the teal flash, then tap fast</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-phase-block" data-phase-section="during" style="margin-bottom:44px;">
+      <h2 class="sub-h2" style="color:var(--amber);">2. During the match</h2>
+      <div class="grid-3" style="margin-bottom:24px;">
+        <article class="card"><h3>Game timers &amp; voice cues</h3><p>Dota 2 and CS2 timers that follow your live match once you link the game on your PC, League of Legends objective and spell timers, and a tap-to-start lobby timer for BGMI, Valorant and EA FC. Prop your phone by the screen and it calls out what is coming.</p></article>
+        <article class="card"><h3>Strat Spin</h3><p>Spin one shared challenge for the whole squad, for unranked and casual games, so every late-night match stays lively.</p></article>
+        <article class="card"><h3>Live 3×3 Squad Bingo</h3><p>Tick off classic squad moments on a shared bingo card. Everyone in the room sees it update live.</p></article>
+      </div>
+      <h3 style="font-size:19px;margin:0 0 12px;">What the timer does in each game</h3>
+      <div class="table-wrap reveal"><table class="game-table">
+<caption class="sr-only">What the timer does in each game</caption>
+<thead><tr><th scope="col">Game</th><th scope="col">What the timer shows</th><th scope="col">How it gets the time</th></tr></thead>
+<tbody>
+<tr><td data-label="Game">Dota 2</td><td data-label="What it shows">The next timing that matters: bounty, power and water runes, Wisdom shrines, Lotus pools, Tormentor, day and night. Filter it for core or support.</td><td data-label="How it gets the time">Live from your game once you link Dota 2 on your PC (a one-time config file). Without the link, the Desk Co-Pilot starts at the 0:00 horn or lets you type the game clock.</td></tr>
+<tr><td data-label="Game">CS2</td><td data-label="What it shows">A 40-second countdown when the bomb is planted, the round and score, and a buy, force or eco call during freezetime with your loss bonus.</td><td data-label="How it gets the time">Live from your game once you link CS2 on your PC (a one-time config file).</td></tr>
+<tr><td data-label="Game">League of Legends</td><td data-label="What it shows">Dragon, Voidgrubs, Rift Herald, Baron and Elder timers, plus enemy summoner spell cooldowns.</td><td data-label="How it gets the time">You start it at 0:00 or set the clock; you tap when an objective is taken. It does not read the game.</td></tr>
+<tr><td data-label="Game">BGMI</td><td data-label="What it shows">A tap-to-start lobby timer: next match (3 min) or chai break (5 min).</td><td data-label="How it gets the time">Manual countdown. Mobile games don’t share live data.</td></tr>
+<tr><td data-label="Game">Valorant</td><td data-label="What it shows">A tap-to-start timer: next queue (2 min) or break (5 min).</td><td data-label="How it gets the time">Manual countdown.</td></tr>
+<tr><td data-label="Game">EA FC</td><td data-label="What it shows">A tap-to-start timer: match half (6 min) or next fixture (2 min).</td><td data-label="How it gets the time">Manual countdown.</td></tr>
+</tbody></table></div>
+<p class="note-small">Voice cues are short (four words at most) so they never talk over your game. Linking Dota 2 or CS2 needs a free sign-in and a PC copy of the game.</p>
+    </div>
+
+    <div class="player-phase-block" data-phase-section="after">
+      <h2 class="sub-h2" style="color:var(--coral);">3. After the match</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tilt Guard &amp; squad cards</h3>
+          <p style="margin-bottom:16px;">Check in with Tilt Guard late at night before you queue again, then share your party room’s squad card, with spins and bingo winners, straight to WhatsApp Status.</p>
+          <a class="btn btn-primary" href="/app/">Open the web app</a>
+        </div>
+        <div class="card">
+          <h3>Gamer Passport</h3>
+          <p style="margin-bottom:14px;">Sign in with Google, Discord or email whenever you want to keep your rooms, streaks and badges in one place.</p>
+          <div class="pill-strip"><span class="pill">Streaks</span><span class="pill">Badges</span><span class="pill">No phone number</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px;"><img src="/logo.svg" alt="" width="40" height="29" style="width:40px;height:auto;display:block"><b>CALIBER <span>GAMING</span></b></a>
+        <p style="font-size:14px;color:var(--muted);max-width:280px;margin-top:12px;">Your second screen for squad nights. Built in Dehradun, India · Early demo · 18+.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Product</h2>
+        <ul>
+          <li><a href="/players/">Players</a></li>
+          <li><a href="/tournaments/">Tournaments</a></li>
+          <li><a href="/centres/">Centres (Caliber Apex)</a></li>
+          <li><a href="/download/">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="mailto:gamingcaliber1@gmail.com">gamingcaliber1@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Legal &amp; app</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/delete-account.html">Delete your account</a></li>
+          <li><a href="https://github.com/calibergaming/releases/releases/latest/download/caliber-latest.apk">Android APK</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>Built in Dehradun, India · Early demo · 18+ &nbsp;|&nbsp; &copy; 2026 Caliber Gaming</div>
+      <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false"><span>Reduce motion:</span> <strong id="motion-label">OFF</strong></button>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1" defer></script>
+</body>
+</html>
