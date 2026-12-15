@@ -5,7 +5,7 @@
 </head><body><main>
 <div class="brand">Caliber Gaming</div>
 <h1>Privacy policy</h1>
-<p class="sub">Last updated 1 December 2026. This describes what the Caliber Gaming mobile app collects, why, and what you can do about it.</p>
+<p class="sub">Last updated 15 December 2026. This describes what the Caliber Gaming mobile app collects, why, and what you can do about it.</p>
 
 <h2>The short version</h2>
 <div class="card">
@@ -20,6 +20,14 @@
   <li><strong>Phone numbers (only when needed for specific roles or LAN events)</strong>: a contact phone number is collected only if you register for an in-person LAN tournament (shared with the event organiser), apply to host tournaments or list a gaming centre (for verification), or if a centre owner optionally records your name and phone number for an in-person walk-in session at the counter.</li>
   <li><strong>Your activity on Caliber</strong>: friends and friend requests, squad memberships and invites, tournament registrations, centre and coaching bookings (settled at the venue counter; online payments are not enabled in this build), star ratings and optional review comments, bracket match score submissions, dispute notes and proof links, and match/tournament statistics.</li>
   <li><strong>Push notification tokens (optional)</strong>: if you enable notifications on your device, we store your device's push notification token and platform (Android/iOS/web) so we can alert you about matches, scores, bookings and tournament updates.</li>
+</ul>
+
+<h2>Game data (optional)</h2>
+<ul>
+  <li><strong>Caliber Companion live link</strong>: if you add the Caliber config file to Dota 2 or Counter-Strike 2, the game sends its live game state to Caliber while you play. We keep only the fields the timer, recap and coach need (for example game clock, map, score, hero, kills/deaths/assists, gold and round results) and one recap per finished match. We do not store raw game data, and we do not store your Steam ID from this link. Delete the config file to stop it at any time.</li>
+  <li><strong>Dota 2 Coach</strong>: when you ask for a coach report, Caliber looks up that match by its match ID in public match data from OpenDota and, if OpenDota is unavailable, from Valve's Steam Web API. Only the match ID is sent.</li>
+  <li><strong>Steam link (only with your consent)</strong>: if you choose "Link Steam" in Profile and tick the consent box, you sign in on Steam's own page and Steam tells us your Steam ID. We store it <strong>encrypted</strong>, together with your Dota 2 account number (also encrypted), the last 4 digits for display, and when you consented. We use it for one purpose only: importing your recent Dota 2 matches from OpenDota's public match data (your Dota 2 account number is sent to OpenDota for this). We never see or store your Steam password, and we never show your Steam ID to other players.</li>
+  <li><strong>Unlinking</strong>: tap "Unlink" in Profile at any time. Your Steam ID and imported matches are deleted immediately. We keep a short consent record (that you agreed or withdrew, the consent version and the time, with no Steam ID) as proof of consent.</li>
 </ul>
 
 <h2>What we do not collect</h2>
@@ -39,6 +47,7 @@
   <li><strong>Google / Discord</strong> authenticate your sign-in only if you choose "Continue with Google" or "Continue with Discord".</li>
   <li><strong>CARTO (OpenStreetMap basemap tiles)</strong> serves map images when you open the Nearby map view, receiving your IP address and the map tile region being viewed.</li>
   <li><strong>Expo</strong> delivers app updates (update checks do not carry your profile or activity) and, when push notifications are enabled, routes push notification payloads to Google Firebase Cloud Messaging (FCM) / Apple Push Notification service to reach your device.</li>
+  <li><strong>OpenDota</strong> and <strong>Valve (Steam)</strong> provide public Dota 2 match data for coach reports and history import; Steam also verifies your account when you choose to link it.</li>
   <li><strong>Sentry</strong> (EU region) receives crash reports and error diagnostics when the app breaks: the error, app version, device model and operating system, linked only to your Caliber account ID. Email addresses, phone numbers, locations and sign-in tokens are removed on your phone before anything is sent.</li>
 </ul>
 <p>We do not sell your data, and we do not share it with anyone for advertising.</p>
@@ -63,6 +72,6 @@
 <p>Questions about this policy or your data: <a href="mailto:gamingcaliber1@gmail.com">gamingcaliber1@gmail.com</a></p>
 
 <footer>
-Caliber Gaming · <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete your account</a> · Last updated 1 December 2026
+Caliber Gaming · <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete your account</a> · Last updated 15 December 2026
 </footer>
 </main></body></html>
