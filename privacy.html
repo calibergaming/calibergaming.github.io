@@ -5,7 +5,7 @@
 </head><body><main>
 <div class="brand">Caliber Gaming</div>
 <h1>Privacy policy</h1>
-<p class="sub">Last updated 16 December 2026. This describes what the Caliber Gaming mobile app collects, why, and what you can do about it.</p>
+<p class="sub">Last updated 17 December 2026. This describes what the Caliber Gaming mobile app collects, why, and what you can do about it.</p>
 
 <h2>The short version</h2>
 <div class="card">
@@ -29,14 +29,14 @@
   <li><strong>Dota 2 Coach</strong>: when you ask for a coach report, Caliber looks up that match by its match ID in public match data from OpenDota and, if OpenDota is unavailable, from Valve's Steam Web API. Only the match ID is sent.</li>
   <li><strong>Steam link (only with your consent)</strong>: if you choose "Link Steam" in Profile and tick the consent box, you sign in on Steam's own page and Steam tells us your Steam ID. We store it <strong>encrypted</strong>, together with your Dota 2 account number (also encrypted), the last 4 digits for display, and when you consented. We use it for one purpose only: importing your recent Dota 2 matches from OpenDota's public match data (your Dota 2 account number is sent to OpenDota for this). We never see or store your Steam password, and we never show your Steam ID to other players.</li>
   <li><strong>FACEIT nickname (optional, CS2)</strong>: if you add your FACEIT nickname in Profile, Caliber looks it up on FACEIT's public API and stores your FACEIT player ID, nickname, level, ELO, region and summary CS2 stats. These are shown on your Caliber profile, marked "Linked by player", to signed-in players who haven't blocked you or been blocked by you. Remove it any time in Profile.</li>
-  <li><strong>BGMI result screenshots (optional)</strong>: when you share or pick a result screenshot, it is sent to Google's Gemini API to read the numbers (placement, kills, damage and similar). For your <strong>personal match log</strong> we keep only the numbers and a one-way fingerprint of the image (to stop the same screenshot being added twice, deleted after 30 days); the image itself is not stored. For <strong>scrim and tournament results</strong>, the screenshot is stored with the result so the organiser can review it and players can flag mistakes. You can delete personal log entries any time.</li>
+  <li><strong>BGMI result screenshots (optional)</strong>: when you share or pick a result screenshot, the Android app first reads its text on your phone with Google ML Kit, then sends the image and that text to Caliber. Our server reads the numbers (placement, kills, damage and similar) from the text, and only sends the image to Google's Gemini API when it can't. The phone-read text is not stored. For your <strong>personal match log</strong> we keep only the numbers and a one-way fingerprint of the image (to stop the same screenshot being added twice, deleted after 30 days); the image itself is not stored. For <strong>scrim and tournament results</strong>, the screenshot is stored with the result so the organiser can review it and players can flag mistakes. You can delete personal log entries any time.</li>
   <li><strong>Unlinking</strong>: tap "Unlink" in Profile at any time. Your Steam ID and imported matches are deleted immediately. We keep a short consent record (that you agreed or withdrew, the consent version and the time, with no Steam ID) as proof of consent.</li>
 </ul>
 
 <h2>What we do not collect</h2>
 <ul>
   <li>Your exact GPS position as a player — player coordinates are blurred on your device to an approximate ~3 km area before transmission (precise coordinates are collected only when a gaming centre owner or LAN organiser pins a venue).</li>
-  <li>Your contacts, photos, files, microphone, camera or call history.</li>
+  <li>Your contacts, files, microphone, camera or call history, or any photo other than a result screenshot you choose to share.</li>
   <li>Your card, UPI or bank details — online payment processing is disabled in the current app, and seat bookings are settled directly at the venue counter.</li>
   <li>Any advertising identifier or behavioural tracking data for ads.</li>
 </ul>
@@ -51,7 +51,8 @@
   <li><strong>CARTO (OpenStreetMap basemap tiles)</strong> serves map images when you open the Nearby map view, receiving your IP address and the map tile region being viewed.</li>
   <li><strong>Expo</strong> delivers app updates (update checks do not carry your profile or activity) and, when push notifications are enabled, routes push notification payloads to Google Firebase Cloud Messaging (FCM) / Apple Push Notification service to reach your device.</li>
   <li><strong>OpenDota</strong> and <strong>Valve (Steam)</strong> provide public Dota 2 match data for coach reports and history import; Steam also verifies your account when you choose to link it. <strong>FACEIT</strong> provides public CS2 stats for a nickname you choose to add.</li>
-  <li><strong>Google (Gemini API)</strong> reads the numbers from result screenshots you choose to upload.</li>
+  <li><strong>Google (Gemini API)</strong> reads the numbers from result screenshots you choose to upload, when our own reader can't.</li>
+  <li><strong>Google (ML Kit, Android only)</strong> reads screenshot text on your phone. ML Kit sends Google diagnostics about its own use: device model and OS, app version, a per-install identifier, speed and error codes. It does not send the screenshot or its text.</li>
   <li><strong>Sentry</strong> (EU region) receives crash reports and error diagnostics when the app breaks: the error, app version, device model and operating system, linked only to your Caliber account ID. Email addresses, phone numbers, locations and sign-in tokens are removed on your phone before anything is sent.</li>
 </ul>
 <p>We do not sell your data, and we do not share it with anyone for advertising.</p>
@@ -76,6 +77,6 @@
 <p>Questions about this policy or your data: <a href="mailto:care@calibergaming.app">care@calibergaming.app</a></p>
 
 <footer>
-Caliber Gaming · <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete your account</a> · Last updated 16 December 2026
+Caliber Gaming · <a href="terms.html">Terms of Use</a> · <a href="delete-account.html">Delete your account</a> · Last updated 17 December 2026
 </footer>
 </main></body></html>
