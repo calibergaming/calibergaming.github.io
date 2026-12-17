@@ -8,6 +8,19 @@
   "orientation": "portrait",
   "theme_color": "#0B1416",
   "background_color": "#0B1416",
+  "share_target": {
+    "action": "/app/tools/bgmi-log?shared=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "scoreboard",
+          "accept": ["image/jpeg", "image/png", "image/webp", "image/*"]
+        }
+      ]
+    }
+  },
   "icons": [
     {
       "src": "/app/icon-192.png",
