@@ -67,7 +67,10 @@
   var webBtn = document.getElementById('web-fallback');
   if (webBtn) webBtn.href = webPath;
 
-  if (ios || (isParty && !android)) {
+  // A computer (not Android, not iOS) has no Caliber app to open, so it
+  // goes straight to the same screen in the web app.
+  var desktop = !android && !ios;
+  if (ios || desktop || (isParty && !android)) {
     document.getElementById('open').href = webPath;
     document.getElementById('open').textContent = 'Open in Caliber Gaming';
     document.querySelector('#ok .sub').textContent = 'Opening the web app. Tap below if it does not redirect automatically.';
