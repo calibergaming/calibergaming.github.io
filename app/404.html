@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Caliber Gaming</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Caliber" />
+    <link rel="manifest" href="/app/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/app/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/app/icon-512.png" />
+    <script>
+      (function () {
+        try {
+          var key = 'caliber_spa_redirect';
+          var target = window.sessionStorage.getItem(key);
+          if (target) {
+            window.sessionStorage.removeItem(key);
+            if (target === '/app' || target.indexOf('/app/') === 0) {
+              window.history.replaceState(null, '', target);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function () {});
+        });
+      }
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+        background-color: #0B1416;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#0B1416">
+<meta name="description" content="Early demo (18+): free second screen for squad nights. Party rooms, Strat Spin, Squad Bingo, game timers, LFG beacon and free tournaments.">
+<link rel="icon" href="/app/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/app/_expo/static/js/web/__common-cf4fb473f5c0a0ab53fa8abe76f79ae2.js" defer></script><script src="/app/_expo/static/js/web/entry-fef02dbc2ad05883064feaa0742b4fd3.js" defer></script>
+</body>
+</html>
