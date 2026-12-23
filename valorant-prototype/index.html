@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valorant match history prototype | Caliber Gaming</title>
+<meta name="description" content="Clickable prototype of opt-in Valorant match history in Caliber Gaming. Sample data only.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0D17">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<style>
+.proto{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
+.proto h1{margin:14px 0 12px}
+.proto .lede{color:var(--muted);max-width:56ch}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px}
+.steps button{width:100%;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;cursor:pointer}
+.steps button span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.steps button[aria-current=step]{border-color:var(--teal-bright);background:var(--surface2)}
+.phone{border:1px solid var(--border);border-radius:32px;background:#0B1416;padding:22px 18px;min-height:640px;display:flex;flex-direction:column}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.phone h2{font-size:21px;margin:0}
+.tag{font-size:12px;color:var(--amber);border:1px solid currentColor;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.screen{display:none;flex:1;flex-direction:column;gap:12px}
+.screen.on{display:flex}
+.screen p{margin:0;font-size:14.5px;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:14.5px}
+.box ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.box li{margin:4px 0}
+.box strong{display:block}
+.match{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.match small{display:block;color:var(--muted);font-size:13px}
+.win{color:var(--teal-bright)}.loss{color:var(--coral)}
+.go{margin-top:auto;font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--teal-bright);color:var(--on-teal);cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.quiet{font:inherit;background:none;border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px;cursor:pointer}
+.agree{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+.agree input{width:20px;height:20px;flex:none;accent-color:#2DD4C4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats b{display:block;font-size:22px;font-family:var(--font-head)}
+.stats span{color:var(--muted);font-size:13px}
+.facts{margin-top:48px;max-width:70ch}
+.facts li{margin:6px 0}
+.legal{color:var(--muted);font-size:13.5px;max-width:80ch;margin-top:32px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+@media(max-width:860px){.proto{grid-template-columns:minmax(0,1fr);gap:28px}.phone{max-width:380px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="Caliber Gaming home"><img src="/logo.svg" alt="" width="40" height="29" style="width:40px;height:auto;display:block"><b>CALIBER <span>GAMING</span></b></a>
+<div class="header-actions"><a class="btn btn-primary btn-sm" href="/app/">Open the app</a></div>
+</div></header>
+<main class="section"><div class="container">
+<div class="proto">
+<div>
+<span class="eyebrow-pill">Prototype · sample data</span>
+<h1 class="page-title">Your own Valorant matches, only if you opt in</h1>
+<p class="lede">Caliber Gaming is a second-screen app for squad nights, built in India. This prototype shows a planned feature that is not live. It is not connected to Riot Games, and every match shown is made up.</p>
+<ol class="steps">
+<li><button type="button" data-go="profile" aria-current="step">1. Profile<span>Linking is optional. The rest of the app works without it.</span></button></li>
+<li><button type="button" data-go="consent">2. Consent<span>What we would read, and what we would never do.</span></button></li>
+<li><button type="button" data-go="riot">3. Riot Sign On<span>The player signs in on Riot's own page.</span></button></li>
+<li><button type="button" data-go="history">4. Match history<span>The player's own finished matches.</span></button></li>
+<li><button type="button" data-go="detail">5. Match recap<span>The player's own numbers, with no opponent profiles.</span></button></li>
+<li><button type="button" data-go="unlink">6. Unlink<span>One tap deletes the link and the imported matches.</span></button></li>
+</ol>
+</div>
+<div class="phone" aria-live="polite">
+<div class="bar"><h2 id="screen-title">Profile</h2><span class="tag">Sample data</span></div>
+
+<section class="screen on" data-screen="profile" data-title="Profile">
+<div class="box"><strong>SamplePlayer</strong><span style="color:var(--muted)">Plays Valorant, CS2</span></div>
+<div class="box"><strong>Valorant match history</strong><ul><li>See your finished matches</li><li>Private to you unless you share a card</li><li>Free</li></ul></div>
+<button class="go" type="button" data-go="consent">Link Riot account</button>
+</section>
+
+<section class="screen" data-screen="consent" data-title="Before you link">
+<div class="box"><strong>We would read</strong><ul><li>Your Riot ID</li><li>Your finished Valorant matches</li></ul></div>
+<div class="box"><strong>We would never</strong><ul><li>See your Riot password</li><li>Show stats for players who haven't opted in</li><li>Show anything during a live match</li><li>Work out a hidden rank or MMR</li></ul></div>
+<label class="agree"><input type="checkbox" id="agree"><span>I agree that Caliber may import my own Valorant matches. I can unlink at any time.</span></label>
+<button class="go" type="button" id="agree-go" data-go="riot" disabled>Continue to Riot</button>
+</section>
+
+<section class="screen" data-screen="riot" data-title="Riot Sign On">
+<div class="box"><strong>Riot's own sign-in page opens here</strong><ul><li>The player signs in with Riot, not with Caliber</li><li>Riot asks the player to approve access</li><li>Riot sends the player back to Caliber</li></ul></div>
+<p>This prototype doesn't show or copy Riot's sign-in page, and it asks for no login details.</p>
+<button class="go" type="button" data-go="history">Simulate approval</button>
+</section>
+
+<section class="screen" data-screen="history" data-title="Match history">
+<button class="box match" type="button" data-go="detail"><span><strong>Ascent · 13–9</strong><small>Competitive · Omen · 18/14/9</small></span><b class="win">Win</b></button>
+<button class="box match" type="button" data-go="detail"><span><strong>Bind · 11–13</strong><small>Competitive · Sage · 12/16/11</small></span><b class="loss">Loss</b></button>
+<button class="box match" type="button" data-go="detail"><span><strong>Haven · 13–6</strong><small>Unrated · Omen · 21/11/7</small></span><b class="win">Win</b></button>
+<p>Only you can see this list.</p>
+<button class="quiet" type="button" data-go="unlink" style="margin-top:auto">Manage Riot link</button>
+</section>
+
+<section class="screen" data-screen="detail" data-title="Match recap">
+<div class="box"><strong>Ascent · 13–9 <span class="win">Win</span></strong><span style="color:var(--muted)">Competitive · Omen</span></div>
+<div class="stats"><div class="box"><b>18/14/9</b><span>Your K/D/A</span></div><div class="box"><b>22%</b><span>Your headshots</span></div><div class="box"><b>241</b><span>Your combat score</span></div><div class="box"><b>3</b><span>Your first bloods</span></div></div>
+<p>Teammates appear only if they have also linked and opted in. Opponents are never named.</p>
+<button class="quiet" type="button" data-go="history" style="margin-top:auto">Back to matches</button>
+</section>
+
+<section class="screen" data-screen="unlink" data-title="Riot link">
+<div class="box"><strong>Linked: SamplePlayer</strong><span style="color:var(--muted)">Consent given, sample date</span></div>
+<p>Unlinking deletes your stored Riot ID and every imported Valorant match from Caliber.</p>
+<button class="go" type="button" data-go="profile">Unlink and delete</button>
+</section>
+</div>
+</div>
+
+<section class="facts">
+<h2 class="sub-h2">How the feature would treat data</h2>
+<ul>
+<li>Each player links their own account through Riot Sign On. There is no player search.</li>
+<li>The Riot ID would be stored encrypted and never shown to other players.</li>
+<li>Match data would be used only for the player's own history, recap and share card.</li>
+<li>No pre-match scouting, live overlay, rank estimate, betting or paid access.</li>
+</ul>
+<p>Read our <a href="/privacy.html">privacy policy</a> and <a href="/terms.html">terms</a>, or write to <a href="mailto:care@calibergaming.app">care@calibergaming.app</a>.</p>
+</section>
+<p class="legal">Caliber Gaming isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</div></main>
+<script>
+(function(){
+  var title=document.getElementById('screen-title'),agree=document.getElementById('agree'),next=document.getElementById('agree-go');
+  function show(name){
+    document.querySelectorAll('.screen').forEach(function(s){var on=s.dataset.screen===name;s.classList.toggle('on',on);if(on)title.textContent=s.dataset.title;});
+    document.querySelectorAll('.steps button').forEach(function(b){if(b.dataset.go===name)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    if(name==='profile'){agree.checked=false;next.disabled=true;}
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go);});});
+  agree.addEventListener('change',function(){next.disabled=!agree.checked;});
+})();
+</script>
+</body>
+</html>
