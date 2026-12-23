@@ -51,7 +51,7 @@
   }
   var noApp = params.get('noapp') === '1';
   var isAllowedTo =
-    /^(centre|tournament|player|coach|squad)\/[A-Za-z0-9-]{1,64}$/.test(to) ||
+    /^(centre|tournament|player|coach|squad|squad-join)\/[A-Za-z0-9-]{1,64}$/.test(to) ||
     /^party\/\d{4}$/.test(to);
   if (!isAllowedTo) {
     document.getElementById('ok').style.display = 'none';
