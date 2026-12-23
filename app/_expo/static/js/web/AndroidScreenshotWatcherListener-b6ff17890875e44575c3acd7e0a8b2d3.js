@@ -1,0 +1,3 @@
+var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="87b96633-3f5c-40ad-bddd-391653263f70",_sentryDebugIdIdentifier="sentry-dbid-87b96633-3f5c-40ad-bddd-391653263f70")}catch(e){}
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Caliber Gaming", version: "1.5.2"};
+__d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),_e.AndroidScreenshotWatcherListener=function({active:e}){const[n,u]=(0,t.useState)(!1);(0,t.useEffect)(()=>{},[e]);return(0,t.useEffect)(()=>{},[!1]),null};var e,t=r(d[0]),n=r(d[1]);(e=n)&&e.__esModule;r(d[2]);r(d[3]),r(d[4])},1410,[12,213,104,1420,1421]);
