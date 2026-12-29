@@ -6,8 +6,8 @@
   "scope": "/app/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0B1416",
-  "background_color": "#0B1416",
+  "theme_color": "#1d659e",
+  "background_color": "#1d659e",
   "share_target": {
     "action": "/app/tools/bgmi-log?shared=1",
     "method": "POST",
