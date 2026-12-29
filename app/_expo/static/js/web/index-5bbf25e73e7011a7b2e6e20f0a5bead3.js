@@ -1,3 +1,0 @@
-var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="f83f6e6b-9800-4603-a5e4-d73241b30c82",_sentryDebugIdIdentifier="sentry-dbid-f83f6e6b-9800-4603-a5e4-d73241b30c82")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "Caliber Gaming", version: "1.5.2"};
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"CaliberTextReader",{enumerable:!0,get:function(){return t}});const t=(0,r(d[0]).requireOptionalNativeModule)('CaliberTextReader')},1740,[554]);
